@@ -490,3 +490,11 @@ scratch/
 
 # Instalador gerado por installer/build.ps1
 installer/Output/
+
+# Linux (CMake)
+linux/**/build/
+
+# Empacotamento (makepkg)
+linux/packaging/src/
+linux/packaging/pkg/
+linux/packaging/*.pkg.tar.*
