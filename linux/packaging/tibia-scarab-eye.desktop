@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Tibia Scarab Eye
+GenericName=Overlays do Tibia
+Comment=Traz para perto do centro da tela as partes do cliente do Tibia que você mais precisa olhar
+Comment[en]=Brings the parts of the Tibia client you need to watch closer to the center of the screen
+Exec=tibia-scarab-eye
+Icon=tibia-scarab-eye
+Terminal=false
+Categories=Game;
+Keywords=tibia;overlay;minimap;alerts;obs;
+StartupNotify=false

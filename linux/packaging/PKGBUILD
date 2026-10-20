@@ -1,0 +1,32 @@
+# Maintainer: augustcaio <caio.lima@euqualifico.com.br>
+# Compila a partir deste repositorio (nao baixa nada): rode `makepkg -si` dentro de linux/packaging.
+pkgname=tibia-scarab-eye
+pkgver=0.3.0
+pkgrel=3
+pkgdesc='Overlays do cliente do Tibia (minimapa, barras, slots) e alertas sonoros de plasma, nativo para KDE Plasma no Wayland'
+arch=('x86_64')
+url='https://github.com/augustcaio/tibia-scarab-eye'
+license=('custom')
+depends=('qt6-base' 'qt6-multimedia' 'qt6-svg' 'kglobalaccel' 'layer-shell-qt' 'libpipewire' 'kwin'
+         'xdg-desktop-portal' 'xdg-desktop-portal-kde')
+optdepends=('obs-studio: mostrar as overlays na cena (Sincronizar com OBS)')
+makedepends=('cmake' 'extra-cmake-modules')
+options=('!debug')
+
+_root="$startdir/../.."
+
+build() {
+    cmake -S "$_root/linux" -B "$srcdir/build" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build "$srcdir/build"
+}
+
+check() {
+    QT_QPA_PLATFORM=offscreen ctest --test-dir "$srcdir/build" --output-on-failure
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+    install -Dm644 "$_root/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

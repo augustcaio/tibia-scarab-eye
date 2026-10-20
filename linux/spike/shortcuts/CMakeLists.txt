@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(spike_shortcuts CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(KF6GlobalAccel REQUIRED)
+add_executable(spike_shortcuts main.cpp)
+target_link_libraries(spike_shortcuts Qt6::Widgets KF6::GlobalAccel)

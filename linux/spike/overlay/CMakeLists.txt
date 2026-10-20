@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(spike_overlay CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(LayerShellQt REQUIRED)
+add_executable(spike_overlay main.cpp)
+target_link_libraries(spike_overlay Qt6::Widgets LayerShellQt::Interface)

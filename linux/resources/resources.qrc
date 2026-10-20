@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>tibia-tracker.js</file>
+        <file>arrow-down.svg</file>
+        <file alias="app-icon.png">../packaging/icons/256.png</file>
+    </qresource>
+</RCC>
