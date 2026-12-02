@@ -35,15 +35,29 @@ void Overlay::applyGeometry() {
 
 void Overlay::setFrame(const QImage &frame) { frame_ = frame; update(); }
 
-void Overlay::paintEvent(QPaintEvent *) {
-    QPainter p(this);
-    p.setOpacity(spec_.opacity / 100.0);
-    Theme::frame(p, rect());
-    const QRect content(Border, Border, std::max(1, width() - 2 * Border), std::max(1, height() - 2 * Border));
+// Borda e recorte, opacos. A opacidade e aplicada depois, uma vez so (borda, fundo preto e imagem se sobrepoem).
+static void drawOpaque(QPainter &p, const QRect &r, const QImage &frame, const RegionSpec &spec) {
+    Theme::frame(p, r);
+    const QRect content(r.x() + Overlay::Border, r.y() + Overlay::Border, std::max(1, r.width() - 2 * Overlay::Border), std::max(1, r.height() - 2 * Overlay::Border));
     p.fillRect(content, Qt::black);
-    if (frame_.isNull()) return;
-    const QRect crop = spec_.crop(frame_.size());
+    if (frame.isNull()) return;
+    const QRect crop = spec.crop(frame.size());
     const QRect target = Geometry::fit(crop.size(), content);
     if (target.isNull()) return;
-    p.drawImage(target, frame_, crop);
+    p.drawImage(target, frame, crop);
+}
+
+void Overlay::paint(QPainter &p, const QRect &r, const QImage &frame, const RegionSpec &spec) {
+    if (spec.opacity >= 100) return drawOpaque(p, r, frame, spec);
+    const qreal dpr = p.device()->devicePixelRatioF();
+    QImage layer(r.size() * dpr, QImage::Format_RGB32);
+    layer.setDevicePixelRatio(dpr);
+    { QPainter l(&layer); drawOpaque(l, QRect(QPoint(), r.size()), frame, spec); }
+    p.setOpacity(spec.opacity / 100.0);
+    p.drawImage(r.topLeft(), layer);
+}
+
+void Overlay::paintEvent(QPaintEvent *) {
+    QPainter p(this);
+    paint(p, rect(), frame_, spec_);
 }

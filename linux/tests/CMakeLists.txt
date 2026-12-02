@@ -46,3 +46,11 @@ add_test(NAME tst_areaeditor COMMAND tst_areaeditor)
 set_tests_properties(tst_areaeditor PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 tse_test(tst_obspublisher)
 tse_test(tst_obsscript)
+
+# A opacidade da overlay, conferida por pixels sobre um fundo conhecido.
+find_package(LayerShellQt REQUIRED)
+add_executable(tst_overlay tst_overlay.cpp ${CMAKE_SOURCE_DIR}/src/ui/Overlay.cpp ${CMAKE_SOURCE_DIR}/src/ui/Overlay.h ${CMAKE_SOURCE_DIR}/src/ui/Theme.cpp)
+target_include_directories(tst_overlay PRIVATE ${CMAKE_SOURCE_DIR}/src/ui)
+target_link_libraries(tst_overlay PRIVATE tse_core Qt6::Widgets Qt6::Test LayerShellQt::Interface)
+add_test(NAME tst_overlay COMMAND tst_overlay)
+set_tests_properties(tst_overlay PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
