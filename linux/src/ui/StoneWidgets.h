@@ -108,6 +108,8 @@ class AlertRow : public QWidget {
 public:
     static constexpr int RowHeight = 46, SlotSize = 38, SpriteSize = 32;
     AlertRow(const QString &title, const QImage &sprite, QWidget *parent = nullptr);
+    // Linha com um unico icone de teste (triangulo) e a dica dada, em vez dos tres dos itens de plasma.
+    AlertRow(const QString &title, const QImage &sprite, const QString &testTip, QWidget *parent = nullptr);
     AlertSwitch *toggle() const { return toggle_; }
     void setDetail(const QString &detail);
     QSize sizeHint() const override { return QSize(260, RowHeight); }
@@ -121,7 +123,7 @@ protected:
 
 private:
     AlertSwitch *toggle_;
-    TestButton *tests_[3];
+    QList<TestButton *> tests_;
     QImage sprite_;
     QString title_, detail_;
 };

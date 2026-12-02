@@ -10,6 +10,7 @@ coloque um arquivo com o mesmo nome em %LOCALAPPDATA%\TibiaScarabEye\sounds, que
   ring-warning.wav     faltam 1 minuto e 30 segundos para o anel acabar
   ring-off.wav         o anel saiu do slot (trocado ou vencido)
   plasmas-warning.wav  os dois itens chegam ao aviso com até 10 s de diferença (toca no lugar dos dois avisos)
+  exori-amp-kor-ready.wav  o Exori Amp Kor voltou da recarga (só no app Linux; lido do slot da magia na barra de ações)
 
 Comece cada som logo no primeiro instante: silêncio no início do arquivo soma ao atraso do alerta (os sons que acompanham o
 programa foram cortados para começar a soar em até 20 ms).

@@ -2,6 +2,7 @@
 #include "AlertStorage.h"
 #include "FileAlertSound.h"
 #include "PlasmaMonitor.h"
+#include "SpellCooldownMonitor.h"
 #include "RegionSpec.h"
 #include <QImage>
 #include <QObject>
@@ -9,8 +10,8 @@
 #include <chrono>
 #include <functional>
 
-// Liga a captura aos alertas de plasma: a cada 500 ms recorta as areas do preset ativo do ultimo quadro e entrega ao
-// PlasmaMonitor. No app Windows essas imagens vinham do OBS; aqui vem direto da captura da janela.
+// Liga a captura aos alertas de plasma e do Exori Amp Kor: a cada 500 ms recorta as areas do preset ativo do ultimo quadro e entrega ao
+// PlasmaMonitor; o SpellCooldownMonitor recebe o quadro inteiro. No app Windows essas imagens vinham do OBS; aqui vem direto da captura da janela.
 class AlertController : public QObject {
     Q_OBJECT
 public:
@@ -18,6 +19,9 @@ public:
 
     PlasmaMonitor &monitor() { return monitor_; }
     void setEnabled(PlasmaItem item, bool enabled);
+    SpellCooldownMonitor &spell() { return spell_; }
+    void setSpellEnabled(bool enabled);
+    void previewSpell() { sound_.playFile(SpellReadySoundFile); }
     // De onde ler: o ultimo quadro (nulo = sem imagem) e as areas do preset ativo.
     void setProviders(std::function<QImage()> frame, std::function<QList<RegionSpec>()> regions);
     // O jogo saiu do ar (fechou ou minimizou): as contagens pausam; com 'false' voltam a ler.
@@ -34,6 +38,7 @@ private:
     AlertLog log_;
     FileAlertSound sound_;
     PlasmaMonitor monitor_;
+    SpellCooldownMonitor spell_;
     QTimer timer_;
     std::function<QImage()> frame_;
     std::function<QList<RegionSpec>()> regions_;

@@ -60,6 +60,8 @@ Dependências: `qt6-base qt6-multimedia qt6-svg kglobalaccel layer-shell-qt libp
   100 ms, no mesmo JSON do app Windows; `obs/TibiaScarabEye.lua` é o script do OBS adaptado ao Linux; `ObsScriptRegistration`
   (porte do `obs-script.ps1`, testado) adiciona e remove o script na coleção de cenas ativa. No programa: botão
   **Sincronizar com OBS** e, em Opções, **Adicionar/Remover o script ao OBS**.
+- Alerta do Exori Amp Kor (`SpellCooldownMonitor`, testado): toca `exori-amp-kor-ready.wav` quando o ícone da magia volta claro
+  na barra de ações (procura o ícone no quadro inteiro do jogo; ignora os cantos onde o Tibia escreve o atalho). Conferido numa captura real.
 - Pendente: glifo `6` do timer (abaixo).
 
 ## Usar com OBS

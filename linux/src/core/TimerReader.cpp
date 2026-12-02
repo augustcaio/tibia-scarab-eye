@@ -88,6 +88,21 @@ TimerReading read(const PixelBuffer &area, QPoint sprite) {
     return text.isNull() ? TimerReading{} : parse(text);
 }
 
+TimerReading readCooldown(const PixelBuffer &area, QPoint icon) {
+    // shortcut: faixa chutada (o icone de 32 linhas e mais 14 embaixo, 3 px de folga dos lados) sem captura real do slot da magia;
+    // ajustar aqui quando houver um quadro do jogo com a magia em recarga.
+    const QRect band = QRect(icon.x() - 3, icon.y(), 38, 32 + 14).intersected(QRect(0, 0, area.width(), area.height()));
+    const QString text = readText(area, band);
+    return text.isNull() ? TimerReading{} : parseCooldown(text);
+}
+
+TimerReading parseCooldown(const QString &text) {
+    bool ok = false;
+    const int seconds = text.toInt(&ok);
+    if (ok && !text.isEmpty() && text.size() <= 2 && text[0].isDigit() && text.back().isDigit() && seconds <= 59) return {text, seconds, true};
+    return parse(text);
+}
+
 QStringList rows(QChar ch) {
     for (const Glyph &g : glyphs())
         if (g.ch == ch) {

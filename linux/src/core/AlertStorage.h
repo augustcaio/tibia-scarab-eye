@@ -9,6 +9,7 @@
 struct AlertSettings {
     int version = 1;
     bool collarEnabled = true, ringEnabled = true;
+    bool executionersThrowEnabled = true; // alerta do Exori Amp Kor (so no Linux por enquanto)
 
     bool isEnabled(PlasmaItem item) const { return item == PlasmaItem::Collar ? collarEnabled : ringEnabled; }
     void set(PlasmaItem item, bool enabled) { (item == PlasmaItem::Collar ? collarEnabled : ringEnabled) = enabled; }

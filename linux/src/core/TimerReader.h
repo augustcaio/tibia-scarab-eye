@@ -21,6 +21,10 @@ TimerReading parse(const QString &text);
 bool isText(const PixelBuffer &area, int x, int y);
 QString readText(const PixelBuffer &area, const QRect &band);
 QString describe(const PixelBuffer &area);
+// O tempo de recarga de uma magia na barra de acoes, escrito por cima ou embaixo do icone (canto de cima em 'icon'): aceita tambem
+// so segundos ("12", exato). parse() continua so com as formas dos itens, para a leitura dos plasmas nao mudar.
+TimerReading readCooldown(const PixelBuffer &area, QPoint icon);
+TimerReading parseCooldown(const QString &text);
 // Desenho de um caractere (uma linha por string) para os testes montarem imagens; vazio se nao existe.
 QStringList rows(QChar ch);
 }

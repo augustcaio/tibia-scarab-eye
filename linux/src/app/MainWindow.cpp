@@ -135,6 +135,13 @@ MainWindow::MainWindow() : tracker_(new KWinWindowTracker), store_(PresetStore::
         spaced(row, item == PlasmaItem::Collar ? 4 : 10);
         alertRows_.push_back({row, item});
     }
+    // A magia: o icone claro no slot da barra de acoes quer dizer que voltou da recarga.
+    spellRow_ = new AlertRow(SpellCooldownMonitor::Name, SpellCooldownMonitor::icon().convertToFormat(QImage::Format_ARGB32),
+                             tr("Ouvir o alerta de magia pronta"));
+    spellRow_->toggle()->setToolTip(tr("Liga ou desliga o som quando o %1 volta da recarga. Não precisa de área: ele acha a magia sozinho na barra de ações, desde que o ícone esteja visível e apareça pronto pelo menos uma vez.").arg(SpellCooldownMonitor::Name));
+    connect(spellRow_, &AlertRow::testRequested, this, [this] { alerts_.previewSpell(); });
+    connect(spellRow_->toggle(), &AlertSwitch::toggled, this, [this](bool on) { alerts_.setSpellEnabled(on); });
+    spaced(spellRow_, 10);
     obsStatus_ = note(tr("No OBS: Ferramentas > Scripts > adicione o TibiaScarabEye.lua (ou use Opções > Adicionar o script ao OBS)."));
     spaced(obsStatus_, 4);
     status_ = note();
@@ -162,6 +169,7 @@ MainWindow::MainWindow() : tracker_(new KWinWindowTracker), store_(PresetStore::
 
     alerts_.setProviders([this] { return capture_.latest(); }, [this] { return activeRegions(); });
     for (auto &row : alertRows_) row.row->toggle()->setChecked(alerts_.monitor().isEnabled(row.item));
+    spellRow_->toggle()->setChecked(alerts_.spell().isEnabled());
 
     if (store_.presets().empty()) {
         // Primeira execucao: um preset de exemplo com o minimapa, para ver uma overlay antes de criar as suas.
@@ -537,6 +545,12 @@ QString MainWindow::alertDetail(const PlasmaReading &r) {
 
 void MainWindow::refreshAlerts() {
     for (auto &row : alertRows_) row.row->setDetail(alertDetail(alerts_.monitor().read(row.item)));
+    const SpellCooldownMonitor &spell = alerts_.spell();
+    spellRow_->setDetail(!spell.isEnabled() ? tr("Alerta desligado")
+                         : spell.state() == SpellCooldownMonitor::State::Ready ? tr("Pronta")
+                         : spell.state() == SpellCooldownMonitor::State::Cooldown
+                             ? (spell.gameText().isNull() ? tr("Em recarga") : tr("Em recarga (%1)").arg(spell.gameText()))
+                         : tr("Procurando o ícone na barra de ações"));
 }
 
 void MainWindow::scheduleEditorShot(const QString &path) {

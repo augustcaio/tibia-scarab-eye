@@ -15,9 +15,9 @@ public:
     QString find(const QString &fileName) const;
     // Carrega tudo ja na abertura: o primeiro alerta tambem sai sem atraso.
     void preload();
+    void playFile(const QString &fileName);
 
 private:
-    void playFile(const QString &fileName);
     QStringList folders_;
     QHash<QString, std::shared_ptr<QSoundEffect>> effects_;
     QSoundEffect *current_ = nullptr;

@@ -19,6 +19,17 @@ private slots:
         auto l = AlertSettings::load(dir.filePath("sub/alerts.json"));
         QVERIFY(!l.isEnabled(PlasmaItem::Collar)); QVERIFY(l.isEnabled(PlasmaItem::Ring));
     }
+    void theSpellSwitchRoundTripsAndDefaultsOn() {
+        QVERIFY(AlertSettings::load(dir.filePath("nada.json")).executionersThrowEnabled);
+        AlertSettings s; s.executionersThrowEnabled = false;
+        QVERIFY(s.save(dir.filePath("spell.json")));
+        auto l = AlertSettings::load(dir.filePath("spell.json"));
+        QVERIFY(!l.executionersThrowEnabled); QVERIFY(l.collarEnabled && l.ringEnabled);
+        // Um alerts.json antigo (sem a chave) liga o alerta.
+        QFile f(dir.filePath("old.json")); QVERIFY(f.open(QIODevice::WriteOnly)); f.write(R"({"Version":1,"CollarEnabled":false,"RingEnabled":true})"); f.close();
+        auto o = AlertSettings::load(dir.filePath("old.json"));
+        QVERIFY(o.executionersThrowEnabled); QVERIFY(!o.collarEnabled);
+    }
     void corruptFileFallsBackToDefaults() {
         QFile f(dir.filePath("c.json")); QVERIFY(f.open(QIODevice::WriteOnly)); f.write("{ isto nao e json"); f.close();
         auto s = AlertSettings::load(dir.filePath("c.json"));

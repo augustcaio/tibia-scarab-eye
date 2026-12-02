@@ -14,7 +14,7 @@ QString FileAlertSound::find(const QString &fileName) const {
 }
 
 void FileAlertSound::preload() {
-    QStringList names{CombinedSoundFile};
+    QStringList names{CombinedSoundFile, SpellReadySoundFile};
     for (PlasmaItem item : PlasmaInfo::All)
         for (AlertKind kind : {AlertKind::Equipped, AlertKind::Warning, AlertKind::Removed}) names << alertSoundFileName(item, kind);
     for (const QString &name : names) {

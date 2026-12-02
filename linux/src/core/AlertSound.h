@@ -15,3 +15,5 @@ public:
 // Nome do arquivo de som (collar-on.wav, ring-warning.wav, ...): a convencao do app Windows.
 QString alertSoundFileName(PlasmaItem item, AlertKind kind);
 inline const QString CombinedSoundFile = QStringLiteral("plasmas-warning.wav");
+// O Exori Amp Kor voltou da recarga.
+inline const QString SpellReadySoundFile = QStringLiteral("exori-amp-kor-ready.wav");

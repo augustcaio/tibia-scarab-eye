@@ -15,7 +15,8 @@ public:
     static constexpr int SpriteRows = 22;
 
     // nullptr se a imagem nao carrega ou tem pixels opacos de menos para ser reconhecida.
-    static std::shared_ptr<SpriteTemplate> fromImage(const QImage &image, int tolerance = DefaultTolerance);
+    // 'mask' (opcional): so os pixels dentro dele contam, para fugir do que o jogo desenha nos cantos do slot (atalho, cargas, quantidade).
+    static std::shared_ptr<SpriteTemplate> fromImage(const QImage &image, int tolerance = DefaultTolerance, QRect mask = {});
     static std::shared_ptr<SpriteTemplate> fromResource(const QString &path, int tolerance = DefaultTolerance);
 
     int width() const { return width_; }
@@ -25,6 +26,9 @@ public:
 
     // Onde o sprite esta: a posicao de menor diferenca dentro da tolerancia (canto de cima do desenho).
     bool locate(const PixelBuffer &area, QPoint *at) const;
+    // O mesmo dentro de 'within', mas cada posicao so e somada se alguns pixels-ancora (os de cor mais forte) batem um a um:
+    // rapido o bastante para varrer o quadro inteiro do jogo.
+    bool locateQuick(const PixelBuffer &frame, QRect within, QPoint *at) const;
     bool findIn(const PixelBuffer &area) const { return find(area, QRect(0, 0, area.width(), area.height())); }
     bool find(const QList<PixelBuffer> &areas) const;
     bool find(const PixelBuffer &frame, const QList<QRect> &areas) const;
@@ -32,9 +36,9 @@ public:
 
 private:
     struct Px { int x, y; uint8_t b, g, r; };
-    SpriteTemplate(std::vector<Px> opaque, int width, int height, int tolerance) : opaque_(std::move(opaque)), width_(width), height_(height), tolerance_(tolerance) {}
+    SpriteTemplate(std::vector<Px> opaque, int width, int height, int tolerance);
     int distance(const PixelBuffer &frame, int left, int top, int limit) const;
 
-    std::vector<Px> opaque_;
+    std::vector<Px> opaque_, anchors_;
     int width_, height_, tolerance_;
 };

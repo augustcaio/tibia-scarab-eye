@@ -16,6 +16,7 @@ AlertSettings AlertSettings::load(const QString &path) {
     AlertSettings s;
     s.collarEnabled = o.contains("CollarEnabled") ? o["CollarEnabled"].toBool() : true;
     s.ringEnabled = o.contains("RingEnabled") ? o["RingEnabled"].toBool() : true;
+    s.executionersThrowEnabled = o.contains("ExecutionersThrowEnabled") ? o["ExecutionersThrowEnabled"].toBool() : true;
     return s;
 }
 
@@ -23,7 +24,8 @@ bool AlertSettings::save(const QString &path) const {
     QDir().mkpath(QFileInfo(path).absolutePath());
     QSaveFile f(path); // atomica, como nos presets
     if (!f.open(QIODevice::WriteOnly)) return false;
-    f.write(QJsonDocument(QJsonObject{{"Version", version}, {"CollarEnabled", collarEnabled}, {"RingEnabled", ringEnabled}}).toJson(QJsonDocument::Compact));
+    f.write(QJsonDocument(QJsonObject{{"Version", version}, {"CollarEnabled", collarEnabled}, {"RingEnabled", ringEnabled},
+                                  {"ExecutionersThrowEnabled", executionersThrowEnabled}}).toJson(QJsonDocument::Compact));
     return f.commit();
 }
 

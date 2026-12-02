@@ -90,6 +90,7 @@ private:
     QAction *duplicateAction_, *renameAction_, *deleteAction_, *exportOneAction_, *exportAllAction_;
     struct AlertRowWidgets { AlertRow *row; PlasmaItem item; };
     std::vector<AlertRowWidgets> alertRows_;
+    AlertRow *spellRow_;
     QString statusOverride_;
     std::unique_ptr<ObsPublisher> obs_;
     QTimer obsTimer_;

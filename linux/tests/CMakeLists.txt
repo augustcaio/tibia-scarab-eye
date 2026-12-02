@@ -14,6 +14,8 @@ target_compile_definitions(tst_timerreader PRIVATE TSE_TEST_DATA="${CMAKE_CURREN
 tse_test(tst_sprite)
 tse_test(tst_plasmatimer)
 tse_test(tst_plasmamonitor)
+tse_test(tst_spellcooldown)
+target_compile_definitions(tst_spellcooldown PRIVATE TSE_TEST_DATA="${CMAKE_CURRENT_SOURCE_DIR}/data")
 tse_test(tst_alertstorage)
 tse_test(tst_tibiatitle)
 tse_test(tst_editormodel)

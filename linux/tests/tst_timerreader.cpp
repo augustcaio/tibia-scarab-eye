@@ -53,6 +53,13 @@ private slots:
     }
     void parseRejectsShapesTheGameDoesNotUse() { QFETCH(QString, text); QVERIFY(!TimerReader::parse(text).valid()); }
 
+    void cooldownParseAlsoTakesPlainSeconds() {
+        const TimerReading r = TimerReader::parseCooldown("12");
+        QCOMPARE(r.seconds, 12); QVERIFY(r.exact);
+        QCOMPARE(TimerReader::parseCooldown("1m05").seconds, 65);
+        for (const char *t : {"", "60", "123", "+1", "1 "}) QVERIFY2(!TimerReader::parseCooldown(t).valid(), t);
+    }
+
     void aRealCaptureOfTheSlotIsRead() {
         // As linhas de texto de "1m28" como saem do jogo (cliente real), com um brilho do sprite a mais no topo.
         const char *rows[] = {

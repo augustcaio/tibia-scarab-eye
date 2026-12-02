@@ -159,15 +159,18 @@ void StatusLamp::paintEvent(QPaintEvent *) {
 }
 
 // ---------------------------------------------------------------- AlertRow
-AlertRow::AlertRow(const QString &title, const QImage &sprite, QWidget *parent) : QWidget(parent), sprite_(sprite), title_(title) {
+AlertRow::AlertRow(const QString &title, const QImage &sprite, QWidget *parent) : AlertRow(title, sprite, QString(), parent) {}
+
+AlertRow::AlertRow(const QString &title, const QImage &sprite, const QString &testTip, QWidget *parent) : QWidget(parent), sprite_(sprite), title_(title) {
     setFixedHeight(RowHeight);
     setFont(Theme::font(9));
     toggle_ = new AlertSwitch(this);
     toggle_->setAccessibleName(tr("Alerta de %1").arg(title));
-    const std::pair<AlertKind, QString> kinds[] = {{AlertKind::Equipped, tr("Ouvir o alerta de equipado")}, {AlertKind::Warning, tr("Ouvir o aviso de 1:30 restantes")}, {AlertKind::Removed, tr("Ouvir o alerta de retirado")}};
-    for (int i = 0; i < 3; i++) {
-        tests_[i] = new TestButton(kinds[i].first, kinds[i].second + " (" + title + ")", this);
-        connect(tests_[i], &QPushButton::clicked, this, [this, kind = kinds[i].first] { emit testRequested(kind); });
+    QList<std::pair<AlertKind, QString>> kinds{{AlertKind::Equipped, tr("Ouvir o alerta de equipado")}, {AlertKind::Warning, tr("Ouvir o aviso de 1:30 restantes")}, {AlertKind::Removed, tr("Ouvir o alerta de retirado")}};
+    if (!testTip.isEmpty()) kinds = {{AlertKind::Equipped, testTip}};
+    for (const auto &[kind, tip] : kinds) {
+        tests_.append(new TestButton(kind, tip + " (" + title + ")", this));
+        connect(tests_.back(), &QPushButton::clicked, this, [this, kind] { emit testRequested(kind); });
     }
     connect(toggle_, &AlertSwitch::toggled, this, qOverload<>(&QWidget::update));
 }
@@ -179,7 +182,7 @@ void AlertRow::resizeEvent(QResizeEvent *) {
     toggle_->move(width() - margin - toggle_->width(), (height() - toggle_->height()) / 2);
     // Os icones de teste ficam a esquerda do interruptor, na ordem equipado, aviso, retirado.
     int x = toggle_->x() - 12;
-    for (int i = 2; i >= 0; i--) { x -= tests_[i]->width(); tests_[i]->move(x, (height() - tests_[i]->height()) / 2); x -= 4; }
+    for (int i = int(tests_.size()) - 1; i >= 0; i--) { x -= tests_[i]->width(); tests_[i]->move(x, (height() - tests_[i]->height()) / 2); x -= 4; }
 }
 
 void AlertRow::paintEvent(QPaintEvent *) {
