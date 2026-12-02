@@ -2,7 +2,7 @@
 # Compila a partir deste repositorio (nao baixa nada): rode `makepkg -si` dentro de linux/packaging.
 pkgname=tibia-scarab-eye
 pkgver=0.3.0
-pkgrel=3
+pkgrel=7
 pkgdesc='Overlays do cliente do Tibia (minimapa, barras, slots) e alertas sonoros de plasma, nativo para KDE Plasma no Wayland'
 arch=('x86_64')
 url='https://github.com/augustcaio/tibia-scarab-eye'
