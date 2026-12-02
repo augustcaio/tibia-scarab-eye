@@ -32,7 +32,5 @@ foreach(size 16 32 48 64 128 256)
     install(FILES ${CMAKE_SOURCE_DIR}/packaging/icons/${size}.png
             DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${size}x${size}/apps RENAME tibia-scarab-eye.png)
 endforeach()
-install(FILES ${CMAKE_SOURCE_DIR}/packaging/icons/tibia-scarab-eye.svg
-        DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 install(FILES ${CMAKE_SOURCE_DIR}/obs/TibiaScarabEye.lua DESTINATION ${CMAKE_INSTALL_DATADIR}/tibia-scarab-eye/obs)
 install(DIRECTORY ${CMAKE_SOURCE_DIR}/../src/TibiaScarabEye/Assets/Sounds/ DESTINATION ${CMAKE_INSTALL_DATADIR}/tibia-scarab-eye/sounds)
